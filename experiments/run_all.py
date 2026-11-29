@@ -140,6 +140,13 @@ def main() -> None:
     )
     parser.add_argument("--config", type=str, default=str(DEFAULT_CONFIG))
     parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        default=True,
+        help="Skip (model, train_mode, seed) runs whose 7 condition rows already exist in summary_results.csv (enabled by default).",
+    )
+    parser.add_argument("--no_resume", action="store_false", dest="resume")
     parser.add_argument("--dry_run", action="store_true")
     parser.add_argument("--verify_only", action="store_true")
     args = parser.parse_args()
@@ -167,7 +174,7 @@ def main() -> None:
 
     for idx, job in enumerate(schedule, start=1):
         m, mode, seed = job["model"], job["train_mode"], job["seed"]
-        done = is_run_complete(DEFAULT_SUMMARY_CSV, m, mode, seed)
+        done = args.resume and is_run_complete(DEFAULT_SUMMARY_CSV, m, mode, seed)
         status = "SKIP (complete)" if done else "RUN"
         print(f"[{idx:02d}/{len(schedule):02d}] {m:<7} | {mode:<9} | seed={seed:<4} -> {status}")
 

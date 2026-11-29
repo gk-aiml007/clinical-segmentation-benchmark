@@ -24,12 +24,13 @@ data/processed/
 *.hdf5
 
 # Model checkpoints and scratch outputs
-artifacts/checkpoints/*
-!artifacts/checkpoints/.gitkeep
 *.pt
 *.pth
 *.ckpt
 *.onnx
+artifacts/checkpoints/*
+!artifacts/checkpoints/.gitkeep
+!artifacts/checkpoints/*_best.pt
 results/
 
 # OS and IDE files
