@@ -1,0 +1,27 @@
+data:
+  dataset_name: "Task04_Hippocampus"
+  image_size: [256, 256]
+  in_channels: 1
+  num_classes: 3  # MSD Task04_Hippocampus: 0=Background, 1=AnteriorHippocampus, 2=PosteriorHippocampus
+  class_names: ["Background", "AnteriorHippocampus", "PosteriorHippocampus"]
+
+model:
+  target_param_budget: 2500000
+  param_tolerance_frac: 0.10  # +/- 10% -> [2,250,000, 2,750,000]
+  architectures:
+    - BaselineUNet
+    - FourierSegNet
+    - HybridTransUNet
+
+training:
+  batch_size: 8
+  epochs: 60
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+
+degradation:
+  rician_sigmas: [0.05, 0.15, 0.30]
+  kspace_downsample_factors: [2, 4, 8]
+
+experiment:
+  seeds: [42, 1024, 2026]

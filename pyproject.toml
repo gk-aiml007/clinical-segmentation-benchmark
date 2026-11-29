@@ -1,0 +1,27 @@
+[project]
+name = "clinical-segmentation-benchmark"
+version = "0.1.0"
+description = "Publication-grade benchmark on efficient global-context medical image segmentation under sensor degradation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "nibabel",
+    "pandas",
+    "matplotlib",
+    "scikit-learn",
+    "scikit-image",
+    "monai",
+    "timm",
+    "einops",
+    "fvcore",
+    "pyyaml",
+    "psutil",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

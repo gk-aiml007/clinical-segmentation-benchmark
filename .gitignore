@@ -1,0 +1,39 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Large temporary datasets and medical imaging archives
+data/raw/
+data/processed/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.nii
+*.nii.gz
+*.npz
+*.npy
+*.h5
+*.hdf5
+
+# Model checkpoints and scratch outputs
+artifacts/checkpoints/*
+!artifacts/checkpoints/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+results/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
